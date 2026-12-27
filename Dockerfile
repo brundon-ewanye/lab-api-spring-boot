@@ -7,7 +7,7 @@ RUN mvn -q -DskipTests package
 
 # Étape 2 : image finale légère, avec seulement le JRE
 FROM eclipse-temurin:21-jre
-RUN useradd -r -u 10001 appuser
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* && rm -f /usr/bin/pebble && useradd -r -u 10001 appuser
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 USER 10001

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inventaire-api
+description: API d'inventaire Spring Boot
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

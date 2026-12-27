@@ -1,0 +1,13 @@
+package fr.brundon.inventaire;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class InventaireApiApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

@@ -16,17 +16,17 @@ Ce dépôt est un lab personnel réalisé de bout en bout sur une VM Debian (VMw
 
 ```mermaid
 flowchart LR
-  Dev[Développeur] -->|git push| GH[GitHub]
-  GH --> CI[GitHub Actions]
-  CI -->|1. mvn test| T[Tests JUnit]
-  CI -->|2. docker build| I[Image Docker]
-  I -->|3. scan| TR[Trivy HIGH et CRITICAL]
-  TR -->|4. push sur main| R[(ghcr.io)]
-  GH -->|chart Helm| A[ArgoCD]
-  A -->|sync automatique| K[k3s : namespace inventaire]
-  R -->|pull de l'image| K
-  K -->|/actuator/prometheus : 8080| P[Prometheus]
-  P --> G[Grafana]
+  Dev["Développeur"] -->|"git push"| GH["GitHub"]
+  GH --> CI["GitHub Actions"]
+  CI -->|"mvn test"| T["Tests JUnit"]
+  CI -->|"docker build"| I["Image Docker"]
+  I -->|"scan"| TR["Trivy HIGH et CRITICAL"]
+  TR -->|"push sur main"| R[("ghcr.io")]
+  GH -->|"chart Helm"| A["ArgoCD"]
+  A -->|"sync automatique"| K["k3s, namespace inventaire"]
+  R -->|"pull de l'image"| K
+  K -->|"métriques sur le port 8080"| P["Prometheus"]
+  P --> G["Grafana"]
 ```
 
 ## Stack
